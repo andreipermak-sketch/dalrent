@@ -94,7 +94,7 @@
     $('#catList').innerHTML = items.map(c => `
       <li><button data-cat="${c.id}" class="${state.cat === c.id ? 'is-active' : ''}">
         <span>${esc(c.name)}</span><small>${c.id === 'all' ? catalogTools.length : counts[c.id] || 0}</small>
-      </button></li>`).join('');
+      </button></li>`).join('') + '<li><a class="accessories-link" href="osnastka-dlya-instrumentov/">Оснастка для инструментов ↗</a></li>';
   }
   function renderTaskChips() {
     const html = TASKS.map(t => `<button class="chip ${state.task === t.id ? 'is-active' : ''}" data-task="${t.id}">${esc(t.name)}</button>`).join('');
