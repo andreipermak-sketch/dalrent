@@ -42,6 +42,7 @@ window.TASKS = [
 ];
 
 window.TOOLS = [
+  {"id": "aspro-2000e", "slug": "okrasochnyy-apparat-aspro-2000e", "page": true, "technicalOnly": true, "cat": "construction", "name": "Окрасочный аппарат Aspro 2000E", "brand": "Aspro", "price": 3500, "rates": {"3": 2500, "7": 1800}, "stock": null, "tasks": ["walls"], "short": "", "specs": {"Тип насоса": "Поршневой", "Тип привода": "Электрический", "Напряжение": "220 В", "Мощность": "900 Вт", "Производительность": "0,126 м³/ч (2,1 л/мин)", "Максимальное рабочее давление": "200 бар", "Длина шланга": "15 м", "Вес": "15,5 кг"}, "kit": [], "image": "img/catalog/aspro-2000e-1.webp", "images": ["img/catalog/aspro-2000e-1.webp", "img/catalog/aspro-2000e-2.webp"], "imageAlts": ["Aspro 2000E — вид сбоку", "Aspro 2000E — вид спереди"]},
   { id: 'zubr-zsh30', slug: 'shtroborez-zubr-zsh30', page: true, cat: 'cutting', name: 'Штроборез ЗУБР МАСТЕР ЗШ-30-1200', brand: 'ЗУБР',
     price: 800, rates: { 3: 700, 7: 600 }, stock: null, featured: true,
     image: 'img/zubr-zsh30-01.webp',
