@@ -16,7 +16,9 @@ vm.runInContext(read('js/pricing-v4.js'), context);
 vm.runInContext(read('js/data-v5.js'), context);
 let total = 0;
 const stale = [];
+const selected = process.argv.find(arg => arg.startsWith("--tool="))?.slice(7);
 for (const tool of context.window.TOOLS.filter(t => t.page && t.slug && !t.offerOnly)) {
+  if (selected && tool.id !== selected) continue;
   const file = tool.slug + '.html';
   if (!fs.existsSync(path.join(base, file))) throw Error('Missing product page: ' + file);
   const root = { dataset: { tool: tool.id }, innerHTML: '' };
