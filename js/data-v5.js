@@ -42,6 +42,7 @@ window.TASKS = [
 ];
 
 window.TOOLS = [
+  {"id": "ballu-bkr3", "slug": "elektricheskaya-teplovaya-pushka-ballu-bkr3", "page": true, "technicalOnly": true, "cat": "climate", "name": "Тепловая пушка Ballu BKR-3", "brand": "Ballu", "price": 450, "rates": {"2": 350, "7": 300}, "stock": null, "tasks": ["heat"], "short": "", "specs": {"Мощность": "2 кВт", "Площадь обогрева": "до 25 м²", "Напряжение питания": "220 В", "Тип нагрева": "Электрический", "Вес": "1,4 кг"}, "kit": [], "image": "img/catalog/ballu-bkr3.png", "images": ["img/catalog/ballu-bkr3.png"], "imageAlts": ["Тепловая пушка Ballu BKR-3 — общий вид"]},
   {"id": "uni-t-ut300a-plus", "slug": "pirometr-uni-t-ut300a-plus", "page": true, "technicalOnly": true, "cat": "measure", "name": "Пирометр / лазерный измеритель температуры UNI-T UT300A+", "brand": "UNI-T", "price": 450, "rates": {"3": 350, "7": 280}, "stock": null, "tasks": ["heat"], "short": "", "specs": {"Диапазон измерения температуры": "−20…+400 °C", "Вес": "148 г", "Точность измерения": "±2 °C"}, "kit": [], "image": "img/catalog/uni-t-ut300a-plus.png", "images": ["img/catalog/uni-t-ut300a-plus.png"], "imageAlts": ["Пирометр UNI-T UT300A+ — общий вид"]},
   {"id": "aspro-2000e", "slug": "okrasochnyy-apparat-aspro-2000e", "page": true, "technicalOnly": true, "cat": "construction", "name": "Окрасочный аппарат Aspro 2000E", "brand": "Aspro", "price": 3500, "rates": {"3": 2500, "7": 1800}, "stock": null, "tasks": ["walls"], "short": "", "specs": {"Тип насоса": "Поршневой", "Тип привода": "Электрический", "Напряжение": "220 В", "Мощность": "900 Вт", "Производительность": "0,126 м³/ч (2,1 л/мин)", "Максимальное рабочее давление": "200 бар", "Длина шланга": "15 м", "Вес": "15,5 кг"}, "kit": [], "image": "img/catalog/aspro-2000e-1.webp", "images": ["img/catalog/aspro-2000e-1.webp", "img/catalog/aspro-2000e-2.webp"], "imageAlts": ["Aspro 2000E — вид сбоку", "Aspro 2000E — вид спереди"]},
   { id: 'zubr-zsh30', slug: 'shtroborez-zubr-zsh30', page: true, cat: 'cutting', name: 'Штроборез ЗУБР МАСТЕР ЗШ-30-1200', brand: 'ЗУБР',
@@ -1095,7 +1096,7 @@ window.TOOLS.forEach(tool => {
 
 // Порядок при открытии каталога и подтверждённое владельцем наличие.
 window.TOOLS.forEach(tool => {
-  const order = ["zubr-zsh30", "vactool-b12m20", "zubr-zsh-p45", "aspro-2000e", "resanta-220", "uni-t-ut300a-plus", "makita-hm0870"];
+  const order = ["zubr-zsh30", "vactool-b12m20", "zubr-zsh-p45", "aspro-2000e", "resanta-220", "uni-t-ut300a-plus", "makita-hm0870", "ballu-bkr3"];
   const index = order.indexOf(tool.id);
   if (index >= 0) { tool.catalogPriority = order.length - index; tool.confirmedAvailable = true; }
 });
