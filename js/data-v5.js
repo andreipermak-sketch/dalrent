@@ -1179,9 +1179,77 @@ window.TOOLS.push({
   ]
 });
 
+window.CATEGORIES.push({id:'presses', name:'Гидравлические прессы', icon:'hammer'});
+window.TOOLS.push({
+  "id": "presses",
+  "slug": "gidravlicheskie-pressy-kvt",
+  "name": "Гидравлические прессы КВТ",
+  "cat": "presses",
+  "brand": "КВТ",
+  "page": true,
+  "technicalOnly": true,
+  "price": 500,
+  "rates": {
+    "2": 380,
+    "7": 300
+  },
+  "short": "ПГР-70 · ПГР-300 · Для опрессовки кабельных наконечников",
+  "stock": null,
+  "specs": {},
+  "tasks": [
+    "electric"
+  ],
+  "kit": [],
+  "image": "img/catalog/kvt-pgr.png",
+  "images": [
+    "img/catalog/kvt-pgr.png"
+  ],
+  "imageAlts": [
+    "Гидравлические прессы КВТ"
+  ],
+  "variants": [
+    {
+      "id": "kvt-pgr-70",
+      "label": "4–70 мм²",
+      "height": "ПГР-70",
+      "name": "Ручной гидравлический пресс КВТ ПГР-70",
+      "price": 500,
+      "rates": {
+        "2": 380,
+        "7": 300
+      },
+      "specs": {
+        "Диапазон сечений": "4–70 мм²",
+        "Максимальное усилие": "5 т",
+        "Вес": "4,5 кг",
+        "Сменные матрицы": "Набор",
+        "Кейс для транспортировки": "Есть"
+      }
+    },
+    {
+      "id": "kvt-pgr-300",
+      "label": "10–300 мм²",
+      "height": "ПГР-300",
+      "name": "Ручной гидравлический пресс КВТ ПГР-300",
+      "price": 600,
+      "rates": {
+        "2": 480,
+        "7": 400
+      },
+      "specs": {
+        "Диапазон сечений": "10–300 мм²",
+        "Максимальное усилие": "12 т",
+        "Вес": "10 кг",
+        "Сменные матрицы": "Набор",
+        "Кейс для транспортировки": "Есть"
+      }
+    }
+  ]
+});
+
 // Порядок при открытии каталога и подтверждённое владельцем наличие.
 window.TOOLS.forEach(tool => {
-  const order = ["zubr-zsh30", "vactool-b12m20", "zubr-zsh-p45", "aspro-2000e", "resanta-220", "uni-t-ut300a-plus", "makita-hm0870", "ballu-bkr3", "ladders"];
+  const order = ["zubr-zsh30", "vactool-b12m20", "zubr-zsh-p45", "aspro-2000e", "resanta-220", "uni-t-ut300a-plus", "makita-hm0870", "ballu-bkr3", "ladders", "presses"];
   const index = order.indexOf(tool.id);
   if (index >= 0) { tool.catalogPriority = order.length - index; tool.confirmedAvailable = true; }
 });
