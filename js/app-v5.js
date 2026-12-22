@@ -107,15 +107,21 @@
     $('#heroTasks').innerHTML = html;
   }
 
+  function searchText(value) {
+    return value.toLowerCase().replace(/ё/g, 'е')
+      .replace(/макита/g,'makita').replace(/бош/g,'bosch').replace(/керхер/g,'karcher')
+      .replace(/ä/g,'a').replace(/аспрo|аспро/g,'aspro').replace(/хилти/g,'hilti')
+      .replace(/[-–—/]+/g,' ').trim();
+  }
   function filtered() {
-    const q = state.query.trim().toLowerCase();
+    const q = searchText(state.query);
     let list = TOOLS.filter(t => {
       if (t.offerOnly) return false;
       if (state.cat !== 'all' && t.cat !== state.cat) return false;
       if (state.task && !t.tasks.includes(state.task)) return false;
       if (state.onlyStock && !(t.stock > 0 || t.confirmedAvailable)) return false;
       if (q) {
-        const hay = [t.name, t.brand, t.short, ...(t.variants || []).map(o => o.name), catById[t.cat].name, ...t.tasks.map(id => (TASKS.find(x => x.id === id) || {}).name)].join(' ').toLowerCase();
+        const hay = searchText([t.name, t.brand, t.short, ...(t.variants || []).map(o => o.name), catById[t.cat].name, ...t.tasks.map(id => (TASKS.find(x => x.id === id) || {}).name)].join(' '));
         if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
       }
       return true;
@@ -244,7 +250,7 @@
         </div>
       </div>
       ${combo ? `<section class="combo-offer" id="combo"><div><p class="eyebrow">Дополнительно к штроборезу</p><h2>Взять вместе с пылесосом</h2><p>${esc(toolById[combo.parent].name)} + строительный пылесос Vactool B12M20.</p><p>Цена за весь комплект: <b>1–2 суток — ${fmt(dayPrice(combo, 1))} ₽/сутки; 3–6 суток — ${fmt(dayPrice(combo, 3))} ₽/сутки; от 7 суток — ${fmt(dayPrice(combo, 7))} ₽/сутки.</b></p>${combo.priceNote ? `<p>${esc(combo.priceNote)}</p>` : ''}<p>${combo.consumables ? `Диски: ${consumablesText(combo)} дополнительно, остаются у вас.` : ''}</p><p>Экономия за сутки: ${[1, 3, 7].map(d => fmt(savings(combo, d)) + ' ₽').join(' / ')} для сроков 1–2 / 3–6 / от 7 суток.</p></div>${t.id === combo.parent ? `<button class="btn btn--primary" data-book="${combo.id}">Взять с пылесосом</button>` : `<a class="btn btn--primary" href="${pageUrl(combo.id)}">Выбрать на странице штробореза →</a>`}</section>` : ''}
-      ${t.components ? `<section class="combo-offer"><div><h2>Экономия с комбо</h2><p>На каждые сутки аренды: ${[1, 3, 7].map(d => fmt(savings(t, d)) + ' ₽').join(' / ')} при сроке 1–2 / 3–6 / от 7 суток.</p><p>Диски оплачиваются отдельно: 1 400 ₽ за два диска.</p></div></section>` : ''}
+      ${t.components ? `<section class="combo-offer"><div><h2>Экономия с комбо</h2><p>На каждые сутки аренды: ${[1, 3, 7].map(d => fmt(savings(t, d)) + ' ₽').join(' / ')} при сроке 1–2 / 3–6 / от 7 суток.</p><p>Диски оплачиваются отдельно: ${consumablesText(t)}.</p></div></section>` : ''}
       <div class="product-details-grid">
         <section><h2>Характеристики</h2><table class="specs"><tbody>${Object.entries(t.specs).map(([key, value]) => `<tr><td>${esc(key)}</td><td>${esc(value)}</td></tr>`).join('')}</tbody></table>
         </section>
@@ -412,7 +418,7 @@
     const b = state.booking;
     let ok = true;
     if (!b.name || b.name.trim().length < 2) { setError(form.elements.namedItem('name'), 'Укажите имя'); ok = false; }
-    if (b.phone.replace(/\D/g, '').length < 10) { setError(form.elements.namedItem('phone'), 'Укажите телефон полностью'); ok = false; }
+    if (!/^[+\d\s().-]+$/.test(b.phone) || !/^\d{10,15}$/.test(b.phone.replace(/\D/g, ''))) { setError(form.elements.namedItem('phone'), 'Проверьте номер телефона'); ok = false; }
     if (b.delivery !== 'pickup' && b.address.trim().length < 5) { setError(form.elements.namedItem('address'), 'Укажите адрес доставки'); ok = false; }
     if (!b.consent) { toast('Нужно согласие на обработку данных'); ok = false; }
     if (!ok) return;

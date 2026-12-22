@@ -1080,10 +1080,7 @@ window.TOOLS.push(...[
   }
 ]);
 
-window.TOOLS.push({"id": "karcher-puzzi101",
-    "slug": "moyushchiy-pylesos-karcher-puzzi101",
-    "image": "img/catalog/karcher-puzzi101-vi.jpg", "page": true, "technicalOnly": true, "cat": "cleaning", "name": "Моющий пылесос Kärcher Puzzi 10/1", "brand": "Kärcher", "price": 1600,
-    "rates": {"2": 1400, "7": 1260}, "priceEstimated": false, "stock": null, "tasks": [], "short": "", "specs": {"Марка": "Kärcher", "Модель": "Puzzi 10/1"}, "kit": [], "images": ["img/catalog/karcher-puzzi101-vi.jpg"], "sourceRow": 38});
+
 window.TOOLS.filter(t => t.sourceRow).forEach(t => {t.tasks = ({"perforators": ["demolition", "drilling"], "drills": ["drilling"], "cutting": ["concrete"], "cleaning": ["walls", "floor"], "climate": ["heat"], "lighting": ["electric"], "measure": ["drilling"], "power": ["electric"], "construction": ["concrete"], "garden": ["garden"], "grinding": ["floor"]})[t.cat] || [];});
 
 // Краткие параметры вместо рекламных описаний.
