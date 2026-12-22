@@ -1092,3 +1092,10 @@ window.TOOLS.forEach(tool => {
   tool.short = Object.entries(tool.specs).slice(0, 3).map(([key, value]) => key + ": " + value).join(" · ");
   if (tool.images) tool.images = tool.images.slice(0, 2);
 });
+
+// Порядок при открытии каталога и подтверждённое владельцем наличие.
+window.TOOLS.forEach(tool => {
+  const order = ["zubr-zsh30", "vactool-b12m20", "zubr-zsh-p45", "aspro-2000e", "resanta-220", "uni-t-ut300a-plus", "makita-hm0870"];
+  const index = order.indexOf(tool.id);
+  if (index >= 0) { tool.catalogPriority = order.length - index; tool.confirmedAvailable = true; }
+});

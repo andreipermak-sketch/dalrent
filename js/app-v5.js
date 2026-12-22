@@ -108,7 +108,7 @@
       if (t.offerOnly) return false;
       if (state.cat !== 'all' && t.cat !== state.cat) return false;
       if (state.task && !t.tasks.includes(state.task)) return false;
-      if (state.onlyStock && !(t.stock > 0)) return false;
+      if (state.onlyStock && !(t.stock > 0 || t.confirmedAvailable)) return false;
       if (q) {
         const hay = [t.name, t.brand, t.short, catById[t.cat].name, ...t.tasks.map(id => (TASKS.find(x => x.id === id) || {}).name)].join(' ').toLowerCase();
         if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
@@ -116,7 +116,7 @@
       return true;
     });
     const sorters = {
-      popular: (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.popular ? 1 : 0) - (a.popular ? 1 : 0) || a.price - b.price,
+      popular: (a, b) => (b.catalogPriority || 0) - (a.catalogPriority || 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (b.popular ? 1 : 0) - (a.popular ? 1 : 0) || a.price - b.price,
       'price-asc': (a, b) => a.price - b.price,
       'price-desc': (a, b) => b.price - a.price,
       name: (a, b) => a.name.localeCompare(b.name, 'ru'),
