@@ -124,12 +124,7 @@
     return list.sort(sorters[state.sort]);
   }
 
-  function availability(t) {
-    if (t.stock == null) return '<span class="avail avail--low">Наличие подтвердит менеджер</span>';
-    if (t.stock < 1) return '<span class="avail avail--no">Под заказ</span>';
-    if (t.stock === 1) return '<span class="avail avail--low">Осталась 1 шт.</span>';
-    return '<span class="avail avail--yes">В наличии</span>';
-  }
+  function availability(t) { return ''; }
   function inCart(id) { return state.cart.some(i => i.id === id); }
 
   function renderGrid() {
