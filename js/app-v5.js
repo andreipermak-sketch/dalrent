@@ -6,6 +6,11 @@
   const TASKS = window.TASKS;
   const TOOLS = window.TOOLS;
   const toolById = Object.fromEntries(TOOLS.map(t => [t.id, t]));
+  for (const group of TOOLS) {
+    for (const option of group.variants || []) {
+      toolById[option.id] = {...group, ...option, parent:group.id, variants:null};
+    }
+  }
   const catById = Object.fromEntries(CATS.map(c => [c.id, c]));
 
   const $ = (s, root = document) => root.querySelector(s);
@@ -110,7 +115,7 @@
       if (state.task && !t.tasks.includes(state.task)) return false;
       if (state.onlyStock && !(t.stock > 0 || t.confirmedAvailable)) return false;
       if (q) {
-        const hay = [t.name, t.brand, t.short, catById[t.cat].name, ...t.tasks.map(id => (TASKS.find(x => x.id === id) || {}).name)].join(' ').toLowerCase();
+        const hay = [t.name, t.brand, t.short, ...(t.variants || []).map(o => o.name), catById[t.cat].name, ...t.tasks.map(id => (TASKS.find(x => x.id === id) || {}).name)].join(' ').toLowerCase();
         if (!q.split(/\s+/).every(w => hay.includes(w))) return false;
       }
       return true;
@@ -152,8 +157,8 @@
           <h3 class="card__title">${t.page ? `<a href="${pageUrl(t.id)}">${esc(t.name)}</a>` : esc(t.name)}</h3>
           <p class="card__short">${esc(t.short)}</p>${t.priceEstimated ? '<p class="deposit-note">Ориентировочная цена</p>' : ''}
           <div class="card__foot">
-            <div class="price">${fmt(t.price)} ₽ <small>/ сутки</small></div>
-            <button class="btn btn--primary card__add ${inCart(t.id) ? 'is-added' : ''}" data-add="${t.id}">${inCart(t.id) ? '✓ В списке' : 'Арендовать'}</button>
+            <div class="price">${t.variants ? 'от ' + fmt(Math.min(...t.variants.map(o => dayPrice(o,7)))) : fmt(t.price)} ₽ <small>/ сутки</small></div>
+            ${t.variants ? `<a class="btn btn--primary card__add" href="${pageUrl(t.id)}">Выбрать</a>` : `<button class="btn btn--primary card__add ${inCart(t.id) ? 'is-added' : ''}" data-add="${t.id}">${inCart(t.id) ? '✓ В списке' : 'Арендовать'}</button>`}
           </div>
         </div>
       </article>`).join('');
@@ -196,9 +201,11 @@
     openLayer('#productModal');
   }
 
-  function renderProductPage() {
+  function renderProductPage(selected) {
     const id = $('#productPage')?.dataset.tool || new URLSearchParams(window.location.search).get('tool');
-    const t = toolById[id];
+    const group = toolById[id];
+    const options = group?.variants;
+    const t = options ? toolById[(options.find(o => o.id === selected) || options[0]).id] : group;
     const root = $('#productPage');
     if (t?.offerOnly) { window.location.replace(pageUrl(t.id)); return; }
     if (t?.page && !root.dataset.tool) { window.location.replace(pageUrl(t.id) + window.location.hash); return; }
@@ -220,7 +227,10 @@
         </div>
         <div class="product-detail__info">
           <p class="eyebrow">${t.components ? 'Выгоднее комплектом' : 'Прокат инструмента · Владивосток'}</p>
-          <h1>${esc(t.name)}</h1>
+          <h1>${esc(group.name)}</h1>
+          ${options ? `<div class="variant-picker" role="group" aria-label="Выберите вариант">
+            ${options.map(o => `<button type="button" data-variant="${o.id}" aria-pressed="${t.id===o.id}"><strong>${esc(o.height)}</strong>${esc(o.label)}</button>`).join('')}
+          </div><p class="variant-name" aria-live="polite">${esc(t.name)}</p>` : ''}
           ${t.technicalOnly ? '' : `<p class="product-detail__lead">${esc(t.short)}</p>`}
           ${availability(t)}
           <div class="price-table" ${tariffRows(t).length === 4 ? 'style="grid-template-columns:repeat(2,minmax(0,1fr))"' : ''}>
@@ -519,6 +529,12 @@
       const t = e.target;
       const el = sel => t.closest(sel);
 
+      if (el('[data-variant]')) {
+        const id = el('[data-variant]').dataset.variant;
+        renderProductPage(id);
+        document.querySelector('[data-variant][aria-pressed="true"]').focus({preventScroll:true});
+        return;
+      }
       if (el('[data-tariff]')) {
         const button = el('[data-tariff]');
         const days = Number(button.dataset.days);

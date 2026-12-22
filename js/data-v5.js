@@ -1094,9 +1094,97 @@ window.TOOLS.forEach(tool => {
   if (tool.images) tool.images = tool.images.slice(0, 2);
 });
 
+window.CATEGORIES.push({id:'ladders', name:'Лестницы и стремянки', icon:'hammer'});
+window.TOOLS.push({
+  "id": "ladders",
+  "slug": "lestnitsy-i-stremyanki",
+  "name": "Лестницы и стремянки",
+  "cat": "ladders",
+  "brand": "3 варианта",
+  "page": true,
+  "technicalOnly": true,
+  "price": 330,
+  "rates": {
+    "2": 280,
+    "7": 250
+  },
+  "short": "Стремянка 1 м · Трансформер 2 м · Телескопическая лестница 6 м",
+  "stock": null,
+  "specs": {},
+  "tasks": [],
+  "kit": [],
+  "image": "img/catalog/ladders.png",
+  "images": [
+    "img/catalog/ladders.png"
+  ],
+  "imageAlts": [
+    "Лестницы и стремянки"
+  ],
+  "variants": [
+    {
+      "id": "ladder-1m",
+      "label": "Стремянка",
+      "height": "1 м",
+      "name": "Алюминиевая двусторонняя стремянка 1 м",
+      "price": 330,
+      "rates": {
+        "2": 280,
+        "7": 250
+      },
+      "specs": {
+        "Высота": "1 м",
+        "Материал": "Алюминий",
+        "Подъём": "Двусторонний",
+        "Ограничители": "Есть",
+        "Конструкция": "Складная"
+      }
+    },
+    {
+      "id": "ladder-2m",
+      "label": "Трансформер",
+      "height": "2 м",
+      "name": "Алюминиевая стремянка-трансформер 2 м",
+      "price": 750,
+      "rates": {
+        "2": 620,
+        "7": 480
+      },
+      "specs": {
+        "Высота в разложенном виде": "2 м",
+        "Максимальная высота": "4 м",
+        "Материал": "Алюминий",
+        "Количество секций": "4",
+        "Конструкция": "Шарнирная",
+        "Опорные планки": "2",
+        "Конфигурация": "Изменяемая",
+        "В сложенном виде": "Компактная"
+      }
+    },
+    {
+      "id": "ladder-6m",
+      "label": "Лестница",
+      "height": "6 м",
+      "name": "Стальная телескопическая лестница 6 м",
+      "price": 700,
+      "rates": {
+        "2": 600,
+        "7": 500
+      },
+      "specs": {
+        "Максимальная высота": "6 м",
+        "Материал": "Сталь",
+        "Тип лестницы": "Приставная",
+        "Высота": "Регулируемая",
+        "Секции": "Телескопические, выдвижные",
+        "Опорная планка": "Есть"
+      }
+    }
+  ]
+});
+
 // Порядок при открытии каталога и подтверждённое владельцем наличие.
 window.TOOLS.forEach(tool => {
-  const order = ["zubr-zsh30", "vactool-b12m20", "zubr-zsh-p45", "aspro-2000e", "resanta-220", "uni-t-ut300a-plus", "makita-hm0870", "ballu-bkr3"];
+  const order = ["zubr-zsh30", "vactool-b12m20", "zubr-zsh-p45", "aspro-2000e", "resanta-220", "uni-t-ut300a-plus", "makita-hm0870", "ballu-bkr3", "ladders"];
   const index = order.indexOf(tool.id);
   if (index >= 0) { tool.catalogPriority = order.length - index; tool.confirmedAvailable = true; }
 });
