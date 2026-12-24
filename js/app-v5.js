@@ -386,6 +386,7 @@
         <label class="field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" value="${esc(b.phone || '')}" required></label>
         <label class="field"><span>Комментарий</span><textarea name="comment" rows="2" placeholder="Что планируете делать? Поможем с выбором">${esc(b.comment || '')}</textarea></label>
         <label class="consent"><input type="checkbox" name="consent" ${b.consent ? 'checked' : ''}> <span>Согласен на обработку персональных данных для оформления брони</span></label>
+        <a href="/privacy/" target="_blank" rel="noopener" style="display:inline-block;font-size:14px;color:inherit;text-decoration:underline;text-underline-offset:3px">Политика конфиденциальности</a>
         <button class="btn btn--primary btn--lg btn--block" type="submit" ${CFG.formEndpoint ? '' : 'disabled'}>Отправить заявку</button>
         <p class="deposit-note" style="text-align:center">${CFG.formEndpoint ? 'Оплата при получении. Менеджер подтвердит наличие и бронь.' : 'Онлайн-приём заявок пока не подключён.'}</p>
       </form>`;
